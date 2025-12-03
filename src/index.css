@@ -1,3 +1,99 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Theme variables and dark overrides */
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --muted-bg: #f3f4f6;
+}
+
+/* Dark mode variable overrides */
+.dark {
+  --bg: #0b1220;
+  --card: #0f1724;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #1f2937;
+  --muted-bg: #111827;
+}
+
+/* Apply base colors via variables */
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 320ms ease, color 320ms ease;
+}
+
+/* Elements using these classes will transition when theme changes */
+.theme-transition {
+  transition: background-color 320ms ease, color 320ms ease,
+    border-color 320ms ease;
+}
+
+/* Map common utility classes used in the demo to CSS variables to keep consistent */
+.bg-white {
+  background-color: var(--card) !important;
+}
+.text-gray-900 {
+  color: var(--text) !important;
+}
+.text-gray-700,
+.text-gray-600 {
+  color: var(--muted) !important;
+}
+.border-gray-200 {
+  border-color: var(--border) !important;
+}
+.bg-gray-50 {
+  background-color: var(--muted-bg) !important;
+}
+.bg-gray-100 {
+  background-color: var(--muted-bg) !important;
+}
+
+/* Dark-specific Tailwind combinations for key components
+   Add explicit dark: classes where helpful (see components below) */
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Toast container adjustments */
+.toast {
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+/* Inputs */
+input,
+textarea,
+select {
+  background-color: transparent;
+  color: inherit;
+}
+
+/* Ensure tables blend properly */
+.table-row {
+  background-color: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Small badge sizing fix for collapsed sidebar (keeps visually consistent) */
+.badge-compact {
+  width: 1rem;
+  height: 1rem;
+  line-height: 1rem;
+  padding: 0;
+}
+
+/* Focus ring visibility */
+:focus {
+  outline: 2px solid rgba(59, 130, 246, 0.2);
+  outline-offset: 2px;
+}
